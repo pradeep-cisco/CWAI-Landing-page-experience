@@ -11,11 +11,11 @@ const sections = [
 function SectionLinks() {
   const location = useLocation();
   const exploration = resolveExploration(location.search);
-  const agentCentric = exploration === 'agent-centric' && /\/network-monitoring(?:\/jobs)?\/?$/.test(location.pathname);
+  const agentCentric = ['agent-centric', 'query-based'].includes(exploration) && /\/network-monitoring(?:\/jobs)?\/?$/.test(location.pathname);
   const home = { ...sections[0], value: getExplorationOption(exploration).path };
   const visible = agentCentric ? [
     home,
-    { value: '/network-monitoring/jobs?exploration=agent-centric', label: 'Jobs', icon: 'nav-workflows' },
+    { value: `/network-monitoring/jobs?exploration=${exploration}`, label: 'Jobs', icon: 'nav-workflows' },
     ...sections.slice(1),
   ] : [home, ...sections.slice(1)];
   return visible.map(section => <NavLink key={section.value} to={section.value} end>

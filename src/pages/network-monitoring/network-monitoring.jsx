@@ -18,6 +18,7 @@ import CombinedDashboard from '../../features/combined/CombinedDashboard.jsx';
 import CombinedBaseline from '../../features/combined-baseline/CombinedDashboard.jsx';
 import CombinedExperienceOverview from '../../features/combined/overview/CombinedExperienceOverview.jsx';
 import AgentCentricDashboard from '../../features/agent-centric/AgentCentricDashboard.jsx';
+import QueryHome from '../../features/query-home/QueryHome.jsx';
 import { COMBINED_SCENES, COMBINED_VARIANTS, getCombinedSnapshot } from '../../features/combined/combined-model.js';
 import { EXPLORATION_OPTIONS, explorationLabel, getExplorationOption, resolveExploration } from '../../features/explorations/options.js';
 import { FRAMES, currentFrame, reduce } from '../../features/wan/model/model.js';
@@ -56,7 +57,7 @@ export default function NetworkMonitoring() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const requestedExploration = resolveExploration(searchParams);
-  const view = section === 'admin' || section === 'incidents' ? section : section === 'jobs' && requestedExploration === 'agent-centric' ? 'jobs' : 'home';
+  const view = section === 'admin' || section === 'incidents' ? section : section === 'jobs' && ['agent-centric', 'query-based'].includes(requestedExploration) ? 'jobs' : 'home';
   const exploration = view === 'home' || view === 'jobs' ? requestedExploration : 'network';
   const activeOption = getExplorationOption(exploration);
   const isAlternative = exploration !== 'network';
@@ -155,6 +156,7 @@ export default function NetworkMonitoring() {
 
   return <div className="wan-page" data-exploration={exploration} data-iteration-cue={activeOption.cue}>
     <AgentCentricDashboard active={exploration === 'agent-centric'} page={view === 'jobs' ? 'jobs' : 'home'} routeSearch={searchParams.toString()} onNavigate={(path, options) => navigate(path, options)} onSwitchExploration={switchExploration}/>
+    <QueryHome active={exploration === 'query-based'} page={view === 'jobs' ? 'jobs' : 'home'} routeSearch={searchParams.toString()} onNavigate={(path, options) => navigate(path, options)} onSwitchExploration={switchExploration}/>
     {isAlternative ? <>
       <div hidden={exploration !== 'workforce'}><WorkforceDashboard scene={workforceScene}/></div>
       <div hidden={exploration !== 'workforce-original'}><PreviousWorkforce/></div>
@@ -178,7 +180,7 @@ export default function NetworkMonitoring() {
     </div>
     {view === 'home' && <OperationsDashboard key={setup} state={state} onOpen={openResponse} onInspect={setEvidence} onAction={agentAction}/>}
     </>}
-    {exploration !== 'agent-centric' && createPortal(reviewVisible ? <div className="wan-review-controller" aria-label={`Preview controls. Viewing ${explorationLabel(activeOption)}`} data-preview-controls="true" data-iteration-cue={activeOption.cue} aria-hidden={dialog === 'overview' || dialog === 'combined-overview' ? 'true' : undefined}>
+    {!['agent-centric', 'query-based'].includes(exploration) && createPortal(reviewVisible ? <div className="wan-review-controller" aria-label={`Preview controls. Viewing ${explorationLabel(activeOption)}`} data-preview-controls="true" data-iteration-cue={activeOption.cue} aria-hidden={dialog === 'overview' || dialog === 'combined-overview' ? 'true' : undefined}>
       <hbr-dropdown hoist menu placement="top-start" distance="12" className="wan-exploration-switch">
         <hbr-button slot="trigger" size="small" variant="outline" caret aria-label="Switch exploration">{explorationLabel(activeOption)}</hbr-button>
         <hbr-menu onhbr-select={event => switchExploration(event.detail?.item?.value)}>

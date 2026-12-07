@@ -12,7 +12,7 @@ const plainClick = event => event.button === 0 && !event.metaKey && !event.ctrlK
 const statusOptions = [['all', 'All statuses'], ['running', 'Running'], ['waiting', 'Waiting'], ['review', 'Needs review'], ['completed', 'Completed']];
 
 /** A dedicated work surface. The owning dashboard retains requests, decisions and authority. */
-export default function JobsManager({ model, query: requestedQuery = {}, onQueryChange, onInspect, onReview, onHome, homePath, onStartJob, agentControls, selectedJobId }) {
+export default function JobsManager({ model, query: requestedQuery = {}, onQueryChange, onInspect, onReview, onHome, homePath, onStartJob, agentControls, selectedJobId, buildPath = buildJobsPath }) {
   const query = normalizeJobsQuery(requestedQuery);
   const titleRef = useRef(null);
   const signature = JSON.stringify(query);
@@ -65,7 +65,7 @@ export default function JobsManager({ model, query: requestedQuery = {}, onQuery
           const agent = model.agents[job.agentId];
           const review = query.status === 'review' && current && model.permissions?.reviewChange && job.canReview && onReview;
           return <div className="agent-jobs-table-row" role="row" key={job.id} data-selected={job.id === (selectedJobId || query.jobId)}>
-            <div className="agent-jobs-table-purpose" role="cell"><span className="agent-jobs-type-icon" aria-hidden="true"><hbr-icon name={agent?.icon || 'nav-workflows'} size="18px"/></span><div><Link className="agent-jobs-table-link" to={buildJobsPath({ ...query, jobId: job.id })} onClick={event => openJob(job, event)} aria-label={`${review ? 'Review change' : 'Open job'}: ${job.title} · ${job.scope}`}><strong>{job.title}</strong></Link><p>{job.finding || job.checkpoint}</p>{job.incidentId && <span className="agent-jobs-incident"><hbr-icon name="nav-alerts" size="11px"/>{job.incidentId}</span>}</div></div>
+            <div className="agent-jobs-table-purpose" role="cell"><span className="agent-jobs-type-icon" aria-hidden="true"><hbr-icon name={agent?.icon || 'nav-workflows'} size="18px"/></span><div><Link className="agent-jobs-table-link" to={buildPath({ ...query, jobId: job.id })} onClick={event => openJob(job, event)} aria-label={`${review ? 'Review change' : 'Open job'}: ${job.title} · ${job.scope}`}><strong>{job.title}</strong></Link><p>{job.finding || job.checkpoint}</p>{job.incidentId && <span className="agent-jobs-incident"><hbr-icon name="nav-alerts" size="11px"/>{job.incidentId}</span>}</div></div>
             <div className="agent-jobs-table-owner" role="cell"><span className="agent-jobs-mobile-label">Agent</span><span title={agent?.name || job.agent}>{agent?.shortName || job.agent}</span></div>
             <div className="agent-jobs-table-scope" role="cell"><span className="agent-jobs-mobile-label">Scope</span><span>{job.scope}</span></div>
             <div className="agent-jobs-table-status" role="cell"><hbr-tag size="small" sentiment={tone(job.tone)} status>{current ? job.status : `Last known · ${job.status}`}</hbr-tag></div>
