@@ -1,5 +1,5 @@
 /** Stable review cues. Existing links remain valid when the visible labels change. */
-export const DEFAULT_EXPLORATION = 'agent-centric';
+export const DEFAULT_EXPLORATION = 'query-based';
 
 export const EXPLORATION_OPTIONS = [
   { id: 'network', cue: '01', label: 'Operations', path: '/network-monitoring?exploration=network' },
@@ -14,7 +14,7 @@ export const EXPLORATION_OPTIONS = [
 export const explorationLabel = option => `${option.cue} · ${option.label}`;
 export const getExplorationOption = id => EXPLORATION_OPTIONS.find(option => option.id === id) || EXPLORATION_OPTIONS.find(option => option.id === DEFAULT_EXPLORATION);
 
-/** Bare landing links use Option 4; explicit and archived choices remain addressable. */
+/** Bare landing links use Option 5; explicit and archived choices remain addressable. */
 export function resolveExploration(search = '') {
   const params = new URLSearchParams(search);
   const requested = params.get('exploration') === 'combined' && params.get('layout') === 'baseline' ? 'combined-baseline' : params.get('exploration');

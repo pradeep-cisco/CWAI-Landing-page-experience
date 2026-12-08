@@ -16,6 +16,7 @@ import { buildOperatorDecision } from './decision-records.js';
 import QueryComposer from './QueryComposer.jsx';
 import QueryAttention, { AttentionCue } from './QueryAttention.jsx';
 import ConversationChat, { NewThreadControl } from './ConversationChat.jsx';
+import QueryExperienceOverview from './overview/QueryExperienceOverview.jsx';
 import pauseIcon from '../../../vendor/harbor-elements/dist/harbor-elements/icons/cohesion/svg/pause-circle.svg?raw';
 import playIcon from '../../../vendor/harbor-elements/dist/harbor-elements/icons/cohesion/svg/play-circle.svg?raw';
 import './query-home.css';
@@ -36,10 +37,11 @@ const inputValue = event => event.target.value;
 function Status({ state, children }) { return <span className="query-status" data-state={state}><i aria-hidden="true"/>{children}</span>; }
 function Stages({ progress = [] }) { return <div className="query-incident-stage" aria-label={progress.map(item => `${item.title}: ${item.label}`).join(', ')}>{progress.map(stage => <span key={stage.id} data-state={stage.state}><i/><small>{stage.title}</small></span>)}</div>; }
 
-function PreviewControls({ visible, setVisible, onSwitch, onAdvance, onReset, canAdvance, playing, setPlaying, watch, onWatchEvent }) {
+function PreviewControls({ visible, setVisible, onSwitch, onAdvance, onReset, canAdvance, playing, setPlaying, watch, onWatchEvent, onOpenOverview, overviewTriggerRef }) {
   return createPortal(visible ? <div className="wan-review-controller query-preview-controls" data-preview-controls="true" data-iteration-cue="05" aria-label="Preview controls. Viewing 05 · Query-based">
     <span className="query-select-affordance"><span>05 · Query-based</span><QueryIcon name="caret-down" /><select aria-label="Switch exploration" value="query-based" onChange={event => onSwitch(inputValue(event))}>{EXPLORATION_OPTIONS.map(option => <option key={option.id} value={option.id}>{explorationLabel(option)}</option>)}</select></span>
     <span className="wan-review-label">Simulated</span><hbr-button variant="text" size="small" disabled={!canAdvance} onClick={() => setPlaying(value => !value)}>{playing ? 'Pause story' : 'Play story'}</hbr-button><hbr-button variant="outline" size="small" disabled={!canAdvance} onClick={onAdvance}>Next update</hbr-button>
+    <hbr-button ref={overviewTriggerRef} class="wan-overview-launch" size="small" variant="outline" onClick={onOpenOverview}>Experience overview</hbr-button>
     {watch && !['paused', 'expired'].includes(watch.status) && <select aria-label="Replay watch event" value="" onChange={event => { if (inputValue(event)) onWatchEvent(inputValue(event)); }}><option value="">Watch event</option><option value="observe">Fresh observation</option><option value="gap">Telemetry unavailable</option><option value="expire">Watch expires</option></select>}
     <hbr-button variant="text" size="small" onClick={onReset}>Reset</hbr-button><hbr-button variant="text" size="small" onClick={() => setVisible(false)}>Hide</hbr-button>
   </div> : <hbr-button className="wan-review-reopen query-preview-reopen" size="small" variant="outline" onClick={() => setVisible(true)} arialabel="Open preview controls. Viewing 05 · Query-based">Preview · 05 · Query-based</hbr-button>, document.body);
@@ -94,6 +96,8 @@ export default function QueryHome({ active = true, page = 'home', routeSearch = 
   const [utility, setUtility] = useState(restored.utility || null), [threadsOpen, setThreadsOpen] = useState(false);
   const [generatedPrompt, setGeneratedPrompt] = useState(restored.generatedPrompt || null);
   const threadsToggle = useRef(null);
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const overviewTriggerRef = useRef(null);
   const [previewVisible, setPreviewVisible] = useState(false), [playing, setPlaying] = useState(false), [feedTick, setFeedTick] = useState(0), [feedPaused, setFeedPaused] = useState(false), [feedReading, setFeedReading] = useState(false), [incidentPage, setIncidentPage] = useState(0);
   const [attentionOpen, setAttentionOpen] = useState(false), [metroWindow, setMetroWindow] = useState('30'), [dragging, setDragging] = useState(null), [over, setOver] = useState(false), [notice, setNotice] = useState(restored.error || '');
   const input = useRef(null), mainCanvas = useRef(null), saveWorkspace = useRef(null), stateRef = useRef(state), dragDepth = useRef(0), storageReady = useRef(!restored.error), storageNotice = useRef(false);
@@ -126,15 +130,15 @@ export default function QueryHome({ active = true, page = 'home', routeSearch = 
     window.addEventListener('pagehide', flush); return () => window.removeEventListener('pagehide', flush);
   }, []);
   useEffect(() => {
-    if (!active || page !== 'home' || feedPaused || feedReading || dragging || !motionAllowed()) return;
+    if (!active || overviewOpen || page !== 'home' || feedPaused || feedReading || dragging || !motionAllowed()) return;
     const timer = setInterval(() => { if (!document.hidden) setFeedTick(value => value + 1); }, 6800);
     return () => clearInterval(timer);
-  }, [active, page, feedPaused, feedReading, dragging]);
+  }, [active, overviewOpen, page, feedPaused, feedReading, dragging]);
   useEffect(() => {
-    if (!active || !playing || !canAdvance) return;
+    if (!active || overviewOpen || !playing || !canAdvance) return;
     const timer = setTimeout(() => { if (!document.hidden) runAction({ type: 'ADVANCE' }, true); }, state.phase === 'approved' ? 3000 : 6200);
     return () => clearTimeout(timer);
-  }, [active, playing, canAdvance, state.phase, state.assessment]);
+  }, [active, overviewOpen, playing, canAdvance, state.phase, state.assessment]);
   useEffect(() => { if (!canAdvance) setPlaying(false); }, [canAdvance]);
   useEffect(() => { if (!active || page !== 'jobs') return; const frame = requestAnimationFrame(() => document.getElementById('agent-jobs-manager-title')?.focus()); return () => cancelAnimationFrame(frame); }, [active, page]);
 
@@ -260,13 +264,14 @@ export default function QueryHome({ active = true, page = 'home', routeSearch = 
   const closeThreads = () => { setThreadsOpen(false); requestAnimationFrame(() => threadsToggle.current?.focus({ preventScroll: true })); };
   const threadControl = <button type="button" className="query-threads-toggle" ref={threadsToggle} aria-expanded={threadsOpen} aria-controls="query-thread-panel" onClick={() => { setThreadsOpen(value => !value); if (!threadsOpen) requestAnimationFrame(() => document.getElementById('query-threads-title')?.focus({ preventScroll: true })); }}><QueryIcon name="list"/>Threads</button>;
 
-  return <section className="query-home hbr-mode-dark" data-theme="onecd" data-threads-open={threadsOpen} data-canvas="true" data-dragging={Boolean(dragging)} data-has-conversation={Boolean(activeThread)} data-feed-paused={feedPaused || feedReading || Boolean(dragging)} aria-label="Crosswork AI conversation canvas" onDragEnd={dragEnd}>
+  return <section className="query-home hbr-mode-dark" data-theme="onecd" data-threads-open={threadsOpen} data-canvas="true" data-dragging={Boolean(dragging)} data-has-conversation={Boolean(activeThread)} data-feed-paused={overviewOpen || feedPaused || feedReading || Boolean(dragging)} aria-label="Crosswork AI conversation canvas" onDragEnd={dragEnd}>
     {page === 'jobs' ? <JobsManager model={model} query={managerQuery} onQueryChange={openJobs} onInspect={job => openContext({ type: 'job', id: job.id })} onHome={() => onNavigate(HOME)} homePath={HOME} buildPath={queryJobsPath} onStartJob={() => { newConversation(); onNavigate(HOME); }}/> : <div className="query-canvas-layout"><div className="query-page-workspace"><div className="query-product-workspace"><div className="query-canvas-main" ref={mainCanvas}>
       {!activeThread && <div className="query-thread-launch">{threadControl}<NewThreadControl onNew={newConversation}/></div>}
       {activeThread ? <ConversationChat thread={activeThread} model={model} state={state} composer={composer} onAction={action => runAction(action)} onOpenContext={openContext} onOpenJobs={openJobs} onNew={newConversation} onSelectThread={selectThread} threads={threads} threadControl={threadControl} onDragContext={startDrag}/> : composer}
       {notice && <div className="query-toast" role="status">{notice}</div>}
       <JobsLaunch groups={groups} model={model} onOpen={openJobs} onContext={attachContext} onDrag={startDrag} dragging={dragging}/>
     </div></div>{threadsOpen && <ThreadsPanel threads={threads} activeId={conversations.activeId} onSelect={selectThread} onClose={closeThreads}/>}</div><IncidentFeed selectedId={focusedIncidentId} incidents={incidents} model={model} onAttach={attachContext} onDrag={startDrag} dragging={dragging} feedTick={feedTick} paused={feedPaused} setPaused={setFeedPaused} setReading={setFeedReading} page={incidentPage} setPage={setIncidentPage} attentionCue={attentionCue} attentionPanel={attentionPanel}/></div>}
-    <PreviewControls visible={previewVisible} setVisible={setPreviewVisible} onSwitch={onSwitchExploration} onAdvance={() => runAction({ type: 'ADVANCE' }, true)} onReset={reset} canAdvance={canAdvance} playing={playing} setPlaying={setPlaying} watch={state.watch} onWatchEvent={event => runAction({ type: 'WATCH_EVENT', event }, true)}/>
+    <PreviewControls visible={previewVisible} setVisible={setPreviewVisible} onSwitch={onSwitchExploration} onAdvance={() => runAction({ type: 'ADVANCE' }, true)} onReset={reset} canAdvance={canAdvance} playing={playing} setPlaying={setPlaying} watch={state.watch} onWatchEvent={event => runAction({ type: 'WATCH_EVENT', event }, true)} onOpenOverview={() => setOverviewOpen(true)} overviewTriggerRef={overviewTriggerRef}/>
+    {overviewOpen && <QueryExperienceOverview onClose={() => { setOverviewOpen(false); requestAnimationFrame(() => overviewTriggerRef.current?.setFocus()); }}/>}
   </section>;
 }

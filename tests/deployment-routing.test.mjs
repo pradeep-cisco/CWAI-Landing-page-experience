@@ -8,9 +8,9 @@ const assetBase = "/preview-assets/ver_7a11eb26-63e3-4a2f-93d0-b5cb1aac3660/";
 const previewBase = "/preview/cwai-landing-page-experience/";
 const routes = [{ path: "/", children: [{ index: true }, { path: "network-monitoring/:section?" }] }];
 
-test("bare dashboard links open Option 4 without requiring an exploration query", () => {
+test("bare dashboard links open Option 5 without requiring an exploration query", () => {
   for (const search of ['', '?experience=review', '?domain=west&agent=capacity', '?exploration=unavailable']) {
-    assert.equal(resolveExploration(search), 'agent-centric');
+    assert.equal(resolveExploration(search), 'query-based');
   }
 });
 

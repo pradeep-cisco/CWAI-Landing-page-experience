@@ -1,6 +1,8 @@
 # Option 5 · Query-based
 
-Entry: `/network-monitoring?exploration=query-based`. Choose **05 · Query-based** in any floating Preview panel. Options 1–4 retain their layouts, fixtures and URLs; Option 4 remains the default.
+Entry: `/network-monitoring` or `/network-monitoring?exploration=query-based`. **Option 5 is the default landing experience.** Choose **05 · Query-based** in any floating Preview panel. Options 1–4 retain their layouts, fixtures and explicit URLs.
+
+The floating panel's **Experience overview** launches the [five-screen presentation](EXPERIENCE-OVERVIEW.md), following Option 4's explanation of personas, working model, story, annotated layout and operator value. Closing returns to the unchanged dashboard.
 
 ## Operator outcomes
 
@@ -58,4 +60,4 @@ The model tests cover fleet reuse, exact job membership, query scope, duplicate 
 
 ## Milestone
 
-The shared canvas and rich conversation are isolated to Option 5. Options 1–4 retain their layouts and records, and Option 4 remains the default. Commit `974fbd4d3544b0ac0ae6185fe010cb7b9366715a` preserves the preceding query-first Option 5 milestone before the conversational canvas.
+The shared canvas and rich conversation are isolated to Option 5. Options 1–4 retain their layouts and records. Option 5 now opens by default; explicit earlier-option links keep their selected experience. Commit `974fbd4d3544b0ac0ae6185fe010cb7b9366715a` preserves the preceding query-first Option 5 milestone before the conversational canvas. Commit `40c575d4583b7419c8b27914a7cc96b2216c9713` preserves the conversational canvas and attachment flow before the presentation and default-arrival update.

@@ -1,8 +1,8 @@
 # Dashboard iteration cues
 
-Updated: 2026-12-07.
+Updated: 2026-12-08.
 
-**Option 4 is the default landing experience.** Opening the app root or `/network-monitoring` without an exploration query opens Agent-centric. Explicit choices in the floating panel remain selectable; Option 1 now uses `?exploration=network`. Admin and Incidents retain their existing destinations.
+**Option 5 is the default landing experience.** Opening the app root or `/network-monitoring` without an exploration query opens Query-based. Explicit choices in the floating panel remain selectable; Option 4 uses `?exploration=agent-centric` and Option 1 uses `?exploration=network`. Admin and Incidents retain their existing destinations.
 
 Use the visible cue in the floating Preview controls to name the target of an iteration. The cue remains visible on the collapsed Preview button and the selected option is encoded in its URL.
 
@@ -12,14 +12,14 @@ Use the visible cue in the floating Preview controls to name the target of an it
 | **02 · Governance** | Focused AI workforce supervision exploration. Formerly Workforce · Focused. | `/network-monitoring?exploration=workforce` |
 | **03 · Combined — Live activity** | Detailed full-width overview; Attention and Actions in a two-column second row; full-width live Activity last. | `/network-monitoring?exploration=combined` |
 | **04 · Agent-centric** | Required decisions and optional suggestions, current agent-owned issues, and scoped capabilities with agent controls. | `/network-monitoring?exploration=agent-centric` |
-| **05 · Query-based** | Query entry with structured responses, a compact incident activity feed, push-open incident details, and launches into all eight Jobs categories. | `/network-monitoring?exploration=query-based` |
+| **05 · Query-based** | Query entry, context attachments and editable suggestions, rich conversations with saved decisions, a persistent incident feed, and launches into Jobs. | `/network-monitoring?exploration=query-based` |
 | **03 · Combined — Baseline** | Preserved Combined layout before adding the network ribbon. | `/network-monitoring?exploration=combined&layout=baseline` |
 | **Archive · Governance original** | Preserved first workforce exploration. Formerly Workforce · Original. | `/network-monitoring?exploration=workforce-original` |
 
 ## Working agreement
 
 - Name the target in requests and progress updates, for example **“Iterate 03 · Combined — Live activity: simplify Attention.”**
-- The current iteration target is **05 · Query-based**. Option 4 remains the default arrival. “This version” follows the explicitly selected/agreed cue; inspect the visible cue if context is uncertain.
+- The current iteration target and default arrival are **05 · Query-based**. “This version” follows the explicitly selected/agreed cue; inspect the visible cue if context is uncertain.
 - Keep other options intact. Apply a shared shell/component change across options only when that is part of the request or necessary for the shared component to work.
 - Keep the numeric cues stable. Preserve existing URLs and archived references when changing descriptive labels.
 - Put prototype scene/scenario controls outside the product UI. **Simulated** identifies the Combined fixture runner; no preview action calls a controller or changes real permissions.
