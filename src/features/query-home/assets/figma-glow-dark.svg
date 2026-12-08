@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="600" viewBox="0 0 1920 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glow Dark" clip-path="url(#clip0_0_4)">
+<ellipse id="blue" cx="480" rx="1920" ry="420" fill="url(#paint0_radial_0_4)"/>
+<ellipse id="magenta" cx="1440" rx="960" ry="360" fill="url(#paint1_radial_0_4)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480) rotate(90) scale(420 1920)">
+<stop stop-color="#233A64"/>
+<stop offset="1" stop-color="#131A23" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440) rotate(90) scale(360 960)">
+<stop stop-color="#4D3246"/>
+<stop offset="1" stop-color="#131A23" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_4">
+<rect width="1920" height="600" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -55,11 +55,11 @@ function reconcileExpiry(state) {
 
 function reconcileMilestone(previous, next) {
   const state = reconcileExpiry(next), watch = state.watch;
-  if (!watch || watch.rule !== 'findings' || ['paused', 'expired'].includes(watch.status)) return state;
+  if (!watch || !['findings', 'decision'].includes(watch.rule) || ['paused', 'expired'].includes(watch.status)) return state;
   const decision = previous.phase !== 'review' && state.phase === 'review';
   const verification = previous.phase !== 'verifying' && state.phase === 'verifying';
   const assessment = previous.assessment !== 'complete' && state.assessment === 'complete';
-  const notice = decision ? 'New decision: R-41 version 1 is ready for scoped review.' : verification ? 'New finding: V-51 met the utilization criterion. Routing verification remains open.' : assessment ? 'New finding: a configuration difference is recorded; causal contribution remains unconfirmed.' : null;
+  const notice = decision ? 'New decision: R-41 version 1 is ready for scoped review.' : watch.rule === 'decision' ? null : verification ? 'New finding: V-51 met the utilization criterion. Routing verification remains open.' : assessment ? 'New finding: a configuration difference is recorded; causal contribution remains unconfirmed.' : null;
   return notice ? { ...state, watch: { ...watch, notice, lastNotification: { kind: decision ? 'decision' : 'finding', time: state.clock, text: notice } } } : state;
 }
 
@@ -115,10 +115,14 @@ export function queryReducer(input, action = {}) {
     return { ...state, metroWindow: String(action.value), metroNeedsScope: false, message: `Metro East window set to the last ${String(action.value) === '120' ? '2 hours' : '30 minutes'}. The agent still needs archived-source access before resuming; no access or change authority is granted.` };
   }
   if (action.type === 'START_WATCH') {
+    if (action.incidentId !== undefined && action.incidentId !== INCIDENT) return { ...state, message: 'Choose the recorded INC-317 scope before starting this watch.' };
+    if (action.rule !== undefined && !['worsening', 'findings', 'decision'].includes(action.rule)) return { ...state, message: 'Choose a supported watch condition.' };
+    if (action.duration !== undefined && !['30', '120'].includes(String(action.duration))) return { ...state, message: 'Choose a 30-minute or 2-hour watch.' };
     if (state.watch && state.watch.status !== 'expired') return { ...state, message: 'The existing watch is shown below.' };
     const baseline = state.phase === 'verifying' ? 68 : 92;
-    const rule = action.rule === 'findings' ? 'findings' : 'worsening';
-    return { ...state, watch: { id: 'W-08', incidentId: INCIDENT, status: 'watching', rule, baseline, baselineWindow: baseline === 68 ? windowAt(state.verificationObservedAt ?? 500) : '08:00–08:05 UTC', threshold: baseline + 5, startedAt: state.clock, expiresAt: state.clock + 120, lastWindow: null, lastValue: null, consecutive: 0, sampleIndex: 0, notice: 'Awaiting fresh observations. The baseline is a recorded comparison window.' }, message: 'A two-hour read-only watch is linked to this incident.' };
+    const rule = action.rule || 'worsening';
+    const duration = action.duration === undefined ? 120 : Number(action.duration);
+    return { ...state, watch: { id: 'W-08', incidentId: INCIDENT, status: 'watching', rule, baseline, baselineWindow: baseline === 68 ? windowAt(state.verificationObservedAt ?? 500) : '08:00–08:05 UTC', threshold: baseline + 5, startedAt: state.clock, expiresAt: state.clock + duration, lastWindow: null, lastValue: null, consecutive: 0, sampleIndex: 0, notice: rule === 'decision' ? 'Awaiting a newly recorded decision. No production-change authority is granted.' : 'Awaiting fresh observations. The baseline is a recorded comparison window.' }, message: `A ${duration === 30 ? '30-minute' : 'two-hour'} read-only watch is linked to this incident.` };
   }
   if (action.type === 'TOGGLE_WATCH') {
     if (!state.watch || state.watch.status === 'expired') return state;
@@ -135,7 +139,7 @@ export function queryReducer(input, action = {}) {
     const watch = state.watch;
     const value = watch.baseline + [4, 6, 6][Math.min(watch.sampleIndex, 2)];
     const consecutive = value >= watch.threshold ? watch.consecutive + 1 : 0;
-    const notice = watch.rule === 'worsening' && consecutive >= 2 ? `Sustained worsening: two consecutive five-minute means reached at least ${watch.threshold}%.` : watch.rule === 'findings' ? 'Fresh observation received. No new finding or decision is recorded.' : 'Fresh observation received. The notification condition is not yet met.';
+    const notice = watch.rule === 'worsening' && consecutive >= 2 ? `Sustained worsening: two consecutive five-minute means reached at least ${watch.threshold}%.` : watch.rule === 'findings' ? 'Fresh observation received. No new finding or decision is recorded.' : watch.rule === 'decision' ? 'Fresh observation received. No new decision is recorded.' : 'Fresh observation received. The notification condition is not yet met.';
     return { ...state, clock, watch: { ...watch, status: 'watching', sampleIndex: watch.sampleIndex + 1, lastWindow: windowAt(clock), lastValue: value, consecutive, notice } };
   }
   return state;

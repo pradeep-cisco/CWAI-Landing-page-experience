@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cisco AI Assistant Symbol">
+<path id="Bottom Lens" d="M17.625 13.5C20.7316 13.5 23.25 10.9816 23.25 7.875C23.25 4.76839 20.7316 2.25 17.625 2.25C14.5184 2.25 12 4.7684 12 7.875C12 10.9816 14.5184 13.5 17.625 13.5Z" fill="url(#paint0_linear_0_7768)"/>
+<path id="Ring" d="M12 6.31701C8.85888 6.31701 6.3125 8.86266 6.3125 12.0029C6.3125 15.1431 8.85888 17.6887 12 17.6887C15.1411 17.6887 17.6875 15.1431 17.6875 12.0029C17.6875 8.86266 15.1411 6.31701 12 6.31701ZM2.25 12.0029C2.25 6.61964 6.61522 2.25568 12 2.25568C17.3848 2.25568 21.75 6.61964 21.75 12.0029C21.75 17.3861 17.3848 21.7501 12 21.7501C6.61522 21.7501 2.25 17.3861 2.25 12.0029Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_7768)"/>
+<g id="Inner Lens">
+<path id="Intersect" d="M15.2058 2.79184C18.9276 4.08706 21.6197 7.57221 21.741 11.7059C20.7143 12.8056 19.2528 13.494 17.6296 13.494C17.582 13.494 17.5344 13.4913 17.4871 13.4901C17.6163 13.0141 17.6882 12.5139 17.6882 11.9969C17.6882 8.93092 15.2609 6.43262 12.2234 6.31625C12.6696 4.75979 13.7682 3.47936 15.2058 2.79184Z" fill="url(#paint2_linear_0_7768)"/>
+</g>
+<path id="Top Lens" d="M17.6221 13.5C20.7287 13.5 23.2471 10.9816 23.2471 7.875C23.2471 4.76839 20.7287 2.25 17.6221 2.25C14.5155 2.25 11.9971 4.7684 11.9971 7.875C11.9971 10.9816 14.5155 13.5 17.6221 13.5Z" fill="url(#paint3_radial_0_7768)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_7768" x1="12.2231" y1="2.25" x2="21.4342" y2="11.4611" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0087EA"/>
+<stop offset="1" stop-color="#63FFF7"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_7768" x1="21.75" y1="2.25568" x2="2.25561" y2="21.7557" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0051AF"/>
+<stop offset="0.666238" stop-color="#0087EA"/>
+<stop offset="1" stop-color="#00BCEB"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_7768" x1="15.7085" y1="5.99383" x2="20.9225" y2="12.022" gradientUnits="userSpaceOnUse">
+<stop stop-color="#74BF4B" stop-opacity="0"/>
+<stop offset="1" stop-color="#74BF4B"/>
+</linearGradient>
+<radialGradient id="paint3_radial_0_7768" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.2471 13.5) rotate(-135) scale(15.9099 15.9032)">
+<stop stop-color="#00BCEB" stop-opacity="0"/>
+<stop offset="0.666962" stop-color="#00BCEB" stop-opacity="0"/>
+<stop offset="1" stop-color="#00BCEB"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,71 @@
+/* Figma surface recipe on the existing Magnetic response components. */
+.query-home .conversation-message:is([data-role=assistant],[data-role=activity]) hbr-chat-message::part(base) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.query-home hbr-card.chat-response-card {
+  --query-response-wash: linear-gradient(transparent,transparent);
+  --query-response-edge: var(--query-figma-edge);
+  --backdrop-filter: blur(25px);
+  border: 0;
+  background: transparent;
+}
+
+.query-home hbr-card.chat-response-card::part(base) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--query-surface-border);
+  border-radius: 16px;
+  background: var(--query-response-wash),var(--query-figma-fill);
+  background-color: rgba(6,10,16,.65);
+  box-shadow: var(--query-figma-shadow);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+}
+
+/* The mask paints only the existing edge; it never covers response controls. */
+.query-home hbr-card.chat-response-card::part(base)::after {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  inset: 0;
+  padding: 1px;
+  border-radius: 15px;
+  pointer-events: none;
+  background: var(--query-response-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .query-home hbr-card.chat-response-card::part(base) { border-color: transparent; }
+}
+
+.query-home hbr-card.chat-response-review:has(> .chat-response-heading .chat-response-status[data-state=review]) {
+  --query-response-wash: var(--query-figma-purple-wash);
+  --query-response-edge: linear-gradient(135deg,color-mix(in srgb,var(--query-purple) 70%,transparent),color-mix(in srgb,var(--query-purple) 25%,transparent) 48%,var(--query-surface-border));
+}
+
+.query-home hbr-card.chat-response-watch {
+  --query-response-wash: var(--query-figma-blue-wash);
+  --query-response-edge: linear-gradient(135deg,color-mix(in srgb,var(--query-blue) 48%,transparent),var(--query-surface-border) 65%);
+}
+
+.query-home hbr-card.chat-response-watch:has(> .chat-response-heading .chat-response-status[data-state=waiting]) {
+  --query-response-wash: linear-gradient(153deg,color-mix(in srgb,var(--query-yellow) 13%,transparent),transparent 88%);
+  --query-response-edge: linear-gradient(135deg,color-mix(in srgb,var(--query-yellow) 45%,transparent),var(--query-surface-border) 65%);
+}
+
+@media (forced-colors: active) {
+  .query-home hbr-card.chat-response-card::part(base) {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .query-home hbr-card.chat-response-card::part(base)::after {
+    display: none;
+  }
+}

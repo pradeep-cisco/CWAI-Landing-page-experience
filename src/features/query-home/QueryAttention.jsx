@@ -1,6 +1,7 @@
+import QueryIcon from './query-icons.jsx';
 export function AttentionCue({ count, open, onToggle }) {
   if (!count) return null;
-  return <button className="query-rail-attention" type="button" aria-expanded={open} aria-controls="query-attention-requests" aria-label={`${open ? 'Hide' : 'View'} ${count} ${count === 1 ? 'item' : 'items'} needing your input`} onClick={onToggle}><hbr-icon name="nav-alerts" size="13px"/><span>Needs input</span><strong>{count}</strong></button>;
+  return <button className="query-rail-attention" type="button" aria-expanded={open} aria-controls="query-attention-requests" aria-label={`${open ? 'Hide' : 'View'} ${count} ${count === 1 ? 'item' : 'items'} needing your input`} onClick={onToggle}><QueryIcon name="bell" /><span>Needs input</span><strong>{count}</strong></button>;
 }
 
 export default function QueryAttention({ open, needsInput, metroNeedsScope, metroWindow, onWindow, onContinue, decisions, onReview, watchAlert, watch, onInspectWatch, onAllReviews }) {

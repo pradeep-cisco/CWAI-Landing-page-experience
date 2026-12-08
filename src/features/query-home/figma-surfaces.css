@@ -1,0 +1,99 @@
+/* Surface recipes from the supplied CMC reference; content and layout stay in Magnetic. */
+.query-home {
+  --query-figma-reflection: radial-gradient(ellipse at 50% 100%, rgba(199,211,234,.064), rgba(199,211,234,.008) 85%);
+  --query-figma-fill: var(--query-figma-reflection), linear-gradient(155deg, rgba(199,211,234,.035), rgba(199,211,234,.016));
+  --query-figma-edge: linear-gradient(135deg, rgba(199,211,234,.25), rgba(199,211,234,.07) 42%, rgba(199,211,234,.12));
+  --query-figma-focus-edge: linear-gradient(135deg, color-mix(in srgb,var(--query-blue) 90%,transparent), color-mix(in srgb,var(--query-purple) 80%,transparent) 45%, color-mix(in srgb,var(--query-purple) 18%,transparent) 78%, rgba(199,211,234,.15));
+  --query-figma-blue-wash: linear-gradient(153deg, color-mix(in srgb,var(--query-blue) 21%,transparent) 0%, rgba(1,6,13,.3) 88%);
+  --query-figma-purple-wash: linear-gradient(153deg, color-mix(in srgb,var(--query-purple) 26%,transparent) 0%, rgba(1,6,13,.3) 88%);
+  --query-figma-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+/* The original 1920 × 600 Figma artwork, at its native aspect ratio. */
+body.wan-monitoring-route.hbr-mode-dark[data-theme="onecd"]:has(.query-home) .crosswork-shell .hbr-css__glow-layer {
+  background-image: url('./assets/figma-glow-dark.svg');
+  background-position: center top;
+  background-size: 1920px 600px;
+  background-repeat: no-repeat;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(#000 0 480px, transparent 620px);
+  mask-image: linear-gradient(#000 0 480px, transparent 620px);
+}
+
+.query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card) {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--query-surface-border);
+  border-radius: var(--query-radius-card);
+  background-image: var(--query-card-fill,var(--query-figma-fill));
+  background-color: rgba(6,10,16,.7);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  box-shadow: var(--query-figma-shadow);
+}
+
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card) { border-color: transparent; }
+  .query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--query-card-edge,var(--query-figma-edge));
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: .75;
+    transition: opacity 180ms ease-out;
+  }
+}
+
+.query-home[data-canvas=true] :is(.query-incident-card,.query-work-card)::after {
+  inset: 0;
+  border-radius: calc(var(--query-radius-card) - 1px);
+}
+
+.query-home[data-canvas=true] .query-composer {
+  --query-card-edge: var(--query-figma-focus-edge);
+  --query-card-fill: radial-gradient(ellipse at 0% 0%, color-mix(in srgb,var(--query-blue) 12%,transparent), transparent 68%), linear-gradient(153deg, color-mix(in srgb,var(--query-purple) 9%,transparent), rgba(1,6,13,.28) 88%), var(--query-figma-reflection);
+  background-color: rgba(6,10,16,.78);
+  box-shadow: 0 20px 34px rgba(0,0,0,.2);
+}
+.query-home[data-canvas=true] .query-composer:focus-within::after,
+.query-home[data-canvas=true] .query-composer:hover::after { opacity: 1; }
+
+.query-home[data-canvas=true] .query-incident-card[data-selected=true][data-current=true] {
+  --query-card-fill: var(--query-figma-blue-wash), var(--query-figma-reflection);
+  --query-card-edge: linear-gradient(135deg, color-mix(in srgb,var(--query-blue) 75%,transparent), rgba(199,211,234,.08) 75%);
+}
+.query-home[data-canvas=true] :is(.query-incident-card,.query-work-card)[data-needs-input=true][data-current=true] {
+  --query-card-fill: var(--query-figma-purple-wash), var(--query-figma-reflection);
+  --query-card-edge: linear-gradient(135deg, color-mix(in srgb,var(--query-purple) 90%,transparent), color-mix(in srgb,var(--query-purple) 12%,transparent) 82%);
+}
+.query-home[data-canvas=true] :is(.query-incident-card,.query-work-card):hover::after,
+.query-home[data-canvas=true] :is(.query-incident-card,.query-work-card):focus-visible::after { opacity: 1; }
+.query-home[data-canvas=true] :is(.query-incident-card,.query-work-card)[data-current=false] { --query-card-fill: var(--query-figma-fill); --query-card-edge: var(--query-figma-edge); }
+
+.query-home .query-rail-attention {
+  border-color: color-mix(in srgb,var(--query-purple) 35%,transparent);
+  background: linear-gradient(153deg,color-mix(in srgb,var(--query-purple) 22%,transparent),rgba(1,6,13,.3));
+}
+.query-home .query-attention-list[data-rail=true] {
+  border: 1px solid color-mix(in srgb,var(--query-purple) 40%,transparent);
+  background-image: var(--query-figma-purple-wash),var(--query-figma-reflection);
+  background-color: rgba(6,10,16,.82);
+  box-shadow: var(--query-figma-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card)::after { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card) { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  .query-home[data-canvas=true] :is(.query-composer,.query-incident-card,.query-work-card)::after { display: none; }
+}

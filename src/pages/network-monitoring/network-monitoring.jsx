@@ -60,6 +60,8 @@ export default function NetworkMonitoring() {
   const view = section === 'admin' || section === 'incidents' ? section : section === 'jobs' && ['agent-centric', 'query-based'].includes(requestedExploration) ? 'jobs' : 'home';
   const exploration = view === 'home' || view === 'jobs' ? requestedExploration : 'network';
   const activeOption = getExplorationOption(exploration);
+  const [queryVisited, setQueryVisited] = useState(exploration === 'query-based');
+  useEffect(() => { if (exploration === 'query-based') setQueryVisited(true); }, [exploration]);
   const isAlternative = exploration !== 'network';
   const isCombined = exploration === 'combined' || exploration === 'combined-baseline';
   const [workforceScene, setWorkforceScene] = useState(2);
@@ -156,7 +158,7 @@ export default function NetworkMonitoring() {
 
   return <div className="wan-page" data-exploration={exploration} data-iteration-cue={activeOption.cue}>
     <AgentCentricDashboard active={exploration === 'agent-centric'} page={view === 'jobs' ? 'jobs' : 'home'} routeSearch={searchParams.toString()} onNavigate={(path, options) => navigate(path, options)} onSwitchExploration={switchExploration}/>
-    <QueryHome active={exploration === 'query-based'} page={view === 'jobs' ? 'jobs' : 'home'} routeSearch={searchParams.toString()} onNavigate={(path, options) => navigate(path, options)} onSwitchExploration={switchExploration}/>
+    {(queryVisited || exploration === 'query-based') && <QueryHome active={exploration === 'query-based'} page={view === 'jobs' ? 'jobs' : 'home'} routeSearch={searchParams.toString()} onNavigate={(path, options) => navigate(path, options)} onSwitchExploration={switchExploration}/>}
     {isAlternative ? <>
       <div hidden={exploration !== 'workforce'}><WorkforceDashboard scene={workforceScene}/></div>
       <div hidden={exploration !== 'workforce-original'}><PreviousWorkforce/></div>

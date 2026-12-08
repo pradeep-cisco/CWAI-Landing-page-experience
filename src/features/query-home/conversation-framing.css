@@ -1,0 +1,50 @@
+/* Conversation framing follows the supplied Cloud Control assistant reference.
+   Rich cards inside assistant messages retain their existing design and controls. */
+.query-home .conversation-workspace .conversation-kicker { margin-top: 0; margin-bottom: 4px; color: var(--query-muted); font-size: 12px; line-height: 1.6; }
+.query-home .conversation-workspace .conversation-messages { gap: 0; padding-top: 0; }
+.query-home .conversation-workspace .conversation-message { align-self: stretch; width: 100%; max-width: none; padding: 25px 0; }
+.query-home .conversation-workspace .conversation-message + .conversation-message { border-top: 1px solid var(--query-line); }
+.query-home .conversation-workspace .conversation-message:first-child { padding-top: 14px; }
+.query-home .conversation-workspace .conversation-meta { align-items: center; justify-content: flex-start; gap: 8px; min-height: 24px; margin-bottom: 12px; }
+.query-home .conversation-workspace .conversation-identity { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--query-text); font-size: 16px; line-height: 24px; font-weight: 600; }
+.query-home .conversation-assistant-avatar { display: block; flex: none; }
+.query-home .query-thread-launch { gap: 8px; }
+.query-home .query-new-thread { flex: none; --color-icon: var(--query-text); }
+.query-home .query-new-thread::part(base) { width: 32px; min-width: 32px; height: 32px; padding: 0; color: var(--query-text); border-color: var(--query-line); }
+.query-home .query-new-thread hbr-icon { flex: none; color: var(--query-text); }
+.query-home .conversation-user-avatar { flex: none; --bg-color: var(--accent-a-default,#9ca6ff); --text-color: var(--base-text-in-default,#131a23); }
+.query-home .conversation-workspace .conversation-meta time { flex: none; margin-left: auto; color: var(--query-muted); font-size: 12px; line-height: 18px; }
+.query-home .conversation-workspace .conversation-turn-note { color: var(--query-muted); font-size: 10px; line-height: 18px; }
+.query-home .conversation-workspace .conversation-message hbr-chat-message::part(base) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.query-home .conversation-workspace .conversation-message:not([data-role=user]) hbr-chat-message::part(base) { padding-left: 14px; }
+.query-home .conversation-workspace .conversation-message-text { font-size: 15px; line-height: 1.7; }
+.query-home .conversation-workspace .conversation-message-text + .chat-response-card { margin-top: 16px; }
+.query-home .conversation-composer-label { display: block; margin: 0 0 8px; color: var(--query-text); font-size: 12px; line-height: 1.6; font-weight: 500; }
+.query-home .conversation-live-watch { display: flex; align-items: center; flex-wrap: wrap; flex: none; gap: 7px 9px; min-width: 0; margin: -2px 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--query-line); color: var(--query-muted); font-size: 11px; line-height: 1.6; }
+.query-home .conversation-live-watch > small { color: var(--query-muted); font-size: 10px; }
+.query-home .conversation-live-watch hbr-button { margin-left: auto; }
+.query-home .conversation-live-watch hbr-button::part(base) { color: var(--query-muted); font-size: 11px; }
+
+.query-home .conversation-decision-receipt { --receipt-accent: var(--query-purple); margin-top: 2px; padding: 17px 18px; border: 1px solid color-mix(in srgb,var(--receipt-accent) 32%,var(--query-surface-border)); border-radius: var(--query-radius-card); background: linear-gradient(153deg,color-mix(in srgb,var(--receipt-accent) 10%,transparent),transparent 85%),var(--query-surface); }
+.query-home .conversation-decision-receipt[data-decision-category=hold] { --receipt-accent: var(--query-yellow); }
+.query-home .conversation-decision-receipt:is([data-decision-category=scope],[data-decision-category=permission]) { --receipt-accent: var(--query-blue); }
+.query-home .conversation-receipt-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.query-home .conversation-receipt-heading > span:first-child { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--receipt-accent); }
+.query-home .conversation-receipt-heading strong { color: var(--query-text); font-size: 14px; line-height: 1.6; font-weight: 600; }
+.query-home .conversation-receipt-outcome { color: var(--receipt-accent); font-size: 11px; line-height: 1.6; white-space: nowrap; }
+.query-home .conversation-receipt-scope { margin-top: 9px; color: var(--query-text); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.query-home .conversation-receipt-summary { margin-top: 8px; color: var(--query-muted); font-size: 12px; line-height: 1.75; }
+.query-home .conversation-receipt-details { margin-top: 13px; padding: 11px 0 0; }
+.query-home .conversation-receipt-details > summary { font-size: 11px; line-height: 1.6; }
+.query-home .conversation-receipt-details dl { display: grid; gap: 8px; }
+.query-home .conversation-receipt-details dl > div { display: grid; grid-template-columns: minmax(75px,110px) minmax(0,1fr); gap: 12px; font-size: 11px; line-height: 1.7; }
+.query-home .conversation-receipt-details dt { color: var(--query-muted); }
+.query-home .conversation-receipt-details dd { color: var(--query-text); overflow-wrap: anywhere; }
+
+@container query-product (max-width: 600px) {
+  .query-home .conversation-workspace .conversation-meta { flex-wrap: wrap; gap: 5px 8px; }
+  .query-home .conversation-workspace .conversation-identity { font-size: 14px; }
+  .query-home .conversation-workspace .conversation-meta time { font-size: 10px; }
+  .query-home .conversation-workspace .conversation-message { padding-block: 21px; }
+  .query-home .conversation-workspace .conversation-message-text { font-size: 14px; }
+}

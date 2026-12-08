@@ -245,6 +245,37 @@ test('a findings watch surfaces only recorded decisions and new results', () => 
   assert.equal(state.phase, 'verifying');
 });
 
+test('bounded watches validate rule, duration and explicit incident without acquiring change authority', () => {
+  const initial = createQueryState();
+  for (const fields of [{ duration: '60' }, { duration: 'forever' }, { rule: 'anything' }, { incidentId: 'INC-CORR-1019' }]) {
+    const state = reduce(initial, 'START_WATCH', fields);
+    assert.equal(state.watch, null);
+    assert.equal(state.phase, 'monitoring');
+  }
+  let state = reduce(initial, 'START_WATCH', { duration: '30', rule: 'decision', incidentId: 'INC-317' });
+  assert.equal(state.watch.expiresAt - state.watch.startedAt, 30);
+  for (let index = 0; index < 6; index++) state = reduce(state, 'WATCH_EVENT', { event: 'observe' });
+  assert.equal(state.watch.status, 'expired');
+  assert.equal(state.phase, 'monitoring');
+  assert.equal(buildQuerySnapshot(state).incidents.find(incident => incident.id === 'INC-317').resolution, null);
+});
+
+test('a decision watch notifies only when a new review decision is recorded', () => {
+  let state = reduce(createQueryState(), 'START_WATCH', { rule: 'decision' });
+  state = reduce(state, 'WATCH_EVENT', { event: 'observe' });
+  assert.equal(state.watch.lastNotification, undefined);
+  assert.match(state.watch.notice, /No new decision/);
+  state = reduce(state, 'ADVANCE');
+  assert.equal(state.watch.lastNotification.kind, 'decision');
+  assert.match(state.watch.notice, /R-41 version 1/);
+  const notification = state.watch.lastNotification;
+  state = reduce(state, 'AUTHORIZE');
+  state = reduce(state, 'ADVANCE');
+  state = reduce(state, 'ADVANCE');
+  assert.deepEqual(state.watch.lastNotification, notification);
+  assert.equal(state.phase, 'verifying');
+});
+
 test('a prepared configuration request records its exact lookback only when submitted', () => {
   const initial = createQueryState();
   const intent = resolveQuery('Check configuration changes for INC-317 in the last 2 hours');
